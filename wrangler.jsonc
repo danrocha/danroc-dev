@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "danroc-dev",
   "compatibility_date": "2026-12-17",
+  // A deploy without a terminal replaces conflicting DNS records and asks nothing.
+  "routes": [{ "pattern": "danroc.dev", "custom_domain": true }],
+  // Keeps the workers.dev address. Without it, a deploy with routes turns that address off.
   "workers_dev": true,
   "assets": {
     "directory": "./dist",
