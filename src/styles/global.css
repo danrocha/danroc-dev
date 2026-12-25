@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/source-sans-3';
+@import '@fontsource-variable/source-code-pro';
+
+@theme {
+  --font-sans: 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Source Code Pro Variable', ui-monospace, monospace;
+
+  --color-page: var(--color-gray-900);
+  --color-ink: var(--color-gray-200);
+  --color-muted: var(--color-gray-400);
+  --color-accent: var(--color-teal-500);
+  --color-link: var(--color-teal-200);
+  --color-highlight: var(--color-teal-900);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-page text-ink p-4 font-sans text-lg font-light;
+  }
+
+  a {
+    @apply text-link hover:bg-highlight focus-visible:bg-highlight focus-visible:outline-accent underline underline-offset-2;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a {
+      transition: background-color 0.1s ease-in-out;
+    }
+  }
+}
+
+@layer components {
+  .dots {
+    color: var(--color-highlight);
+    background-image: radial-gradient(currentColor 1px, transparent 1px);
+    background-size: 5px 5px;
+  }
+
+  .crosses > li {
+    @apply relative pl-5;
+
+    &::before {
+      @apply text-accent absolute left-0 font-bold;
+      content: '×' / '';
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header-dots {
+    transform-origin: left;
+    animation: grow 0.3s ease-in;
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --color-page: white;
+    --color-ink: black;
+    --color-muted: black;
+    --color-accent: black;
+    --color-link: black;
+  }
+
+  html {
+    font-size: 12px;
+  }
+
+  body {
+    padding: 0;
+  }
+
+  .dots {
+    display: none;
+  }
+
+  /* On paper a link is only useful with its address. */
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    break-after: avoid;
+  }
+
+  li {
+    break-inside: avoid;
+  }
+
+  @page {
+    margin: 16mm;
+  }
+}

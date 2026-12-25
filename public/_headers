@@ -1,0 +1,3 @@
+# Keeps the workers.dev address out of search engines, and only that address.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+---
+
+<section class="mt-12 print:mt-6">
+  <div class="relative mb-6 print:mb-3">
+    <div class="dots absolute -top-2 left-8 h-10 w-28" aria-hidden="true"></div>
+    <h2 class="text-accent relative font-mono text-xl font-semibold lowercase">{title}</h2>
+  </div>
+  <slot />
+</section>
