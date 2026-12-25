@@ -1,5 +1,10 @@
 /about / 301
+/about/ / 301
 /uses / 301
+/uses/ / 301
+/posts / 301
+/projects / 301
+/blog / 301
 /feed.xml / 301
 /posts/* / 301
 /projects/* / 301

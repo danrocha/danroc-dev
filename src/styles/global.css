@@ -46,6 +46,8 @@
 
     &::before {
       @apply text-accent absolute left-0 font-bold;
+      /* Safari before 17.4 drops the line with the empty alternative text. */
+      content: '×';
       content: '×' / '';
     }
   }
